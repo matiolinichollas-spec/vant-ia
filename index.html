@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vant IA</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<link rel="manifest" href="manifest.json">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="user">
+
+<div class="avatar">V</div>
+
+<div>
+<p class="welcome">Olá</p>
+<h2>Vant IA</h2>
+</div>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- SALDO -->
+
+<div class="card saldo">
+
+<p>Saldo previsto</p>
+
+<h1 id="saldo">R$0</h1>
+
+</div>
+
+<!-- CONTAS -->
+
+<div class="card">
+
+<h3>Contas</h3>
+
+<input id="nomeConta" placeholder="Nome da conta">
+
+<input id="valorConta" placeholder="Valor">
+
+<button onclick="addConta()">Adicionar</button>
+
+<div id="listaContas"></div>
+
+</div>
+
+<!-- ASSINATURAS -->
+
+<div class="card">
+
+<h3>Assinaturas</h3>
+
+<input id="nomeAss" placeholder="Nome">
+
+<input id="valorAss" placeholder="Valor">
+
+<button onclick="addAss()">Adicionar</button>
+
+<div id="listaAss"></div>
+
+</div>
+
+<!-- GRÁFICO -->
+
+<div class="card">
+
+<h3>📊 Gráfico de gastos</h3>
+
+<div class="chart-container">
+
+<canvas id="grafico"></canvas>
+
+</div>
+
+</div>
+
+<!-- PREVISÃO IA -->
+
+<div class="card">
+
+<h3>🤖 Previsão financeira</h3>
+
+<input id="renda" placeholder="Digite sua renda">
+
+<button onclick="previsaoIA()">Gerar previsão</button>
+
+<p id="previsao"></p>
+
+</div>
+
+<!-- PERGUNTAS IA -->
+
+<div class="card">
+
+<h3>🤖 Pergunte ao Vant IA</h3>
+
+<input id="pergunta" placeholder="Ex: recebo 3250 por semana, quais contas pagar primeiro?">
+
+<button onclick="analisarPergunta()">Analisar</button>
+
+<p id="respostaIA"></p>
+
+</div>
+
+</main>
+
+<script src="app.js"></script>
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+navigator.serviceWorker.register("service-worker.js")
+
+}
+
+</script>
+
+</body>
+
+</html>
